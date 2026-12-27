@@ -1,4 +1,5 @@
 import 'package:elbalad_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -79,6 +80,13 @@ class _CustomAccountManagementWidgetState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('إدارة الحساب', style: AppStyles.text20Bold),
+            SizedBox(height: 16),
+            CustomProfileDetailTileWidget(
+              icon: Icons.email_outlined,
+              label: 'البريد الالكتروني',
+              value: FirebaseAuth.instance.currentUser!.email.toString(),
+              ontap: () => context.push(AppRoutes.block),
+            ),
             CustomProfileDetailTileWidget(
               icon: Icons.block,
               label: 'المحظورين',
