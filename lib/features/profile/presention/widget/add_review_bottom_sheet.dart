@@ -11,7 +11,12 @@ import 'package:elbalad_app/features/profile/presention/cubit/profile_cubit.dart
 import 'package:elbalad_app/features/profile/presention/cubit/profile_state.dart';
 
 class AddReviewBottomSheet extends StatefulWidget {
-  const AddReviewBottomSheet({super.key, required this.providerId});
+  const AddReviewBottomSheet({
+    super.key,
+    required this.providerId,
+    required this.userName,
+  });
+  final String userName;
 
   final String providerId;
 
@@ -42,9 +47,7 @@ class _AddReviewBottomSheetState extends State<AddReviewBottomSheet> {
     await context.read<ProfileCubit>().addReview(
       providerId: widget.providerId,
       userId: user.uid,
-      userName: user.displayName?.trim().isNotEmpty == true
-          ? user.displayName!.trim()
-          : 'مستخدم',
+      userName: widget.userName,
       rating: _rating,
       comment: '',
     );

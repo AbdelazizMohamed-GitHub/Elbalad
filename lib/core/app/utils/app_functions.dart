@@ -65,7 +65,7 @@ class AppFunctions {
   static Future<bool> hasInternetConnection() async {
     try {
       final result = await InternetAddress.lookup(
-        'example.com',
+        'firestore.googleapis.com',
       ).timeout(const Duration(seconds: 5));
       return result.isNotEmpty && result.first.rawAddress.isNotEmpty;
     } on SocketException {
@@ -196,7 +196,11 @@ class AppFunctions {
     return await croppedImage.readAsBytes();
   }
 
-  static void openReviewSheet(BuildContext context, String providerId) {
+  static void openReviewSheet(
+    BuildContext context,
+    String providerId,
+    String userName,
+  ) {
     final currentUser = FirebaseAuth.instance.currentUser;
 
     if (currentUser == null) {
@@ -222,7 +226,8 @@ class AppFunctions {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => AddReviewBottomSheet(providerId: providerId),
+      builder: (_) =>
+          AddReviewBottomSheet(providerId: providerId, userName: userName),
     );
   }
 

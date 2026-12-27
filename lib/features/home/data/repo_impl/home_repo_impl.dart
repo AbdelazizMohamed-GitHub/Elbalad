@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
+import 'package:elbalad_app/core/app/utils/app_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:elbalad_app/core/app/failure/app_failure.dart';
 import 'package:elbalad_app/core/app/model/service_provider_model.dart';
@@ -12,25 +13,13 @@ import 'package:elbalad_app/features/home/domin/repo/home_repo.dart';
 class HomeRepoImpl implements HomeRepo {
   final HomeService herfaService;
   HomeRepoImpl({required this.herfaService});
-  Future<bool> _hasInternetConnection() async {
-    try {
-      final result = await InternetAddress.lookup(
-        'example.com',
-      ).timeout(const Duration(seconds: 5));
-      return result.isNotEmpty && result.first.rawAddress.isNotEmpty;
-    } on SocketException {
-      return false;
-    } on TimeoutException {
-      return false;
-    }
-  }
 
   @override
   Future<Either<AppFailure, List<ServiceProviderModel>>> getHomeData({
     required Sector sector,
     required String category,
   }) async {
-    if (!await _hasInternetConnection()) {
+    if (!await AppFunctions.hasInternetConnection()) {
       return const Left(
         AppFailure(message: 'لا يوجد اتصال بالإنترنت', isNoInternet: true),
       );

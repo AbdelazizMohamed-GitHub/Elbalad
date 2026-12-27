@@ -65,8 +65,11 @@ class CustomReviewButton extends StatelessWidget {
       }
 
       return CustomButton(
-        onPressed: () =>
-            AppFunctions.openReviewSheet(context, serviceProvider.id),
+        onPressed: () => AppFunctions.openReviewSheet(
+          context,
+          serviceProvider.id,
+          serviceProvider.name,
+        ),
         text: 'أضف تقييم',
         color: AppColors.secondaryColor,
         textStyle: AppStyles.text20Bold.copyWith(color: Colors.black),
