@@ -1,4 +1,6 @@
-# سياسة الخصوصية – تطبيق البلد (Albalad)
+ <div dir="rtl" align="right" markdown="1" style="direction: rtl; text-align: right;">
+   
+   # سياسة الخصوصية – تطبيق البلد (Albalad)
 
 **تاريخ آخر تحديث: 27 ديسمبر 2026**
 
