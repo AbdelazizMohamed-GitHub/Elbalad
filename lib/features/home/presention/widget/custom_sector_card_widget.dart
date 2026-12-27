@@ -57,7 +57,7 @@ class CustomSectorCardWidget extends StatelessWidget {
                         children: [
                           Text(info.name, style: AppStyles.text20Bold),
                           const SizedBox(height: 2),
-                          Text(countLabel, style: AppStyles.text12Bold),
+                          Text(countLabel, style: AppStyles.text12BoldGold),
                         ],
                       ),
                     ),

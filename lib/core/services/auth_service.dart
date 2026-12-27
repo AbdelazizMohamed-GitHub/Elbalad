@@ -56,6 +56,7 @@ class AuthService {
           phone: user.phone,
           imageUrl: user.imageUrl,
           createdAt: DateTime.now(),
+          email: email,
         ).toMap(),
       );
     } catch (_) {
@@ -85,6 +86,7 @@ class AuthService {
               id: firebaseUser.uid,
               role: AccountType.provider,
               createdAt: DateTime.now(),
+              email: email,
             )
             .toMap(),
       );
@@ -123,6 +125,9 @@ class AuthService {
               ? user!.name
               : (firebaseUser.displayName ?? ''),
           phone: user?.phone,
+          email: (user?.email?.isNotEmpty ?? false)
+              ? user!.email
+              : (firebaseUser.email ?? ''),
           imageUrl: user?.imageUrl ?? firebaseUser.photoURL,
           createdAt: DateTime.now(),
         ).toMap(),
@@ -149,6 +154,7 @@ class AuthService {
               role: AccountType.provider,
               createdAt: DateTime.now(),
               imageUrl: firebaseUser.photoURL ?? '',
+              email: firebaseUser.email ?? "",
             )
             .toMap(),
       );

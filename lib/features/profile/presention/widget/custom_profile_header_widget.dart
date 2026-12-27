@@ -23,7 +23,6 @@ class CustomProfileHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
@@ -125,7 +124,7 @@ class CustomProfileHeaderWidget extends StatelessWidget {
                         CustomProfileButton(
                           buttonText: 'اتصال',
                           buttonTextStyle: AppStyles.text20Bold,
-                          buttonColor: scheme.surface,
+                          buttonColor: Colors.white,
                           buttonIcon: const Icon(Icons.phone),
                           onTap: () {
                             final phoneUrl = Uri.parse(

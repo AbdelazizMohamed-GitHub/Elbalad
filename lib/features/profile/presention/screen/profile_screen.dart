@@ -1,3 +1,4 @@
+import 'package:elbalad_app/core/services/moderation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -56,15 +57,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     tooltip: 'الإعدادات',
                   )
-                : Builder(
-                    builder: (context) => IconButton(
-                      icon: const Icon(Icons.share),
-                      onPressed: () => AppFunctions.shareProvider(
-                        provider: widget.serviceProvider!,
-                      ),
+                : ModerationMenu(
+                    type: 'user',
+                    targetId: widget.serviceProvider!.id,
+                    ownerId: widget.serviceProvider!.id,
+                    ownerName: widget.serviceProvider!.name,
+                    onShare: () => AppFunctions.shareProvider(
+                      provider: widget.serviceProvider!,
                     ),
                   ),
-            SizedBox(width: 6),
+            const SizedBox(width: 6),
           ],
         ),
         body: isCurrentUser

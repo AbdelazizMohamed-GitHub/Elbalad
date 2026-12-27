@@ -4,6 +4,8 @@ import 'package:elbalad_app/core/app/constant/data/app_list.dart';
 class ServiceProviderModel {
   final String id;
   final String name;
+  final String? email; // ← جديد
+
   final String? description;
   final AccountType role;
   final Sector sector;
@@ -21,6 +23,7 @@ class ServiceProviderModel {
   const ServiceProviderModel({
     required this.id,
     required this.name,
+    this.email, // ← جديد
     this.role = AccountType.provider,
     required this.sector,
     this.jobTitle,
@@ -43,6 +46,7 @@ class ServiceProviderModel {
   ServiceProviderModel copyWith({
     String? id,
     String? name,
+    String? email, // ← جديد
     AccountType? role,
     Sector? sector,
     List<String>? jobTitle,
@@ -60,6 +64,7 @@ class ServiceProviderModel {
     return ServiceProviderModel(
       id: id ?? this.id,
       name: name ?? this.name,
+      email: email ?? this.email, // ← جديد
       role: role ?? this.role,
       sector: sector ?? this.sector,
       jobTitle: jobTitle ?? this.jobTitle,
@@ -84,6 +89,7 @@ class ServiceProviderModel {
           ? Timestamp.fromDate(createdAt!)
           : FieldValue.serverTimestamp(),
       'role': role.name,
+      'email': email, // ← جديد
       'rating': rating,
       'reviewsCount': reviewsCount,
       'sector': sector.name,
@@ -109,6 +115,7 @@ class ServiceProviderModel {
     return ServiceProviderModel(
       id: (map['id'] ?? map['uid'] ?? '') as String,
       name: (map['name'] ?? '') as String,
+      email: (map['email'] ?? '') as String, // ← جديد
       role: AccountType.values.firstWhere(
         (e) => e.name == map['role'],
         orElse: () => AccountType.provider,
@@ -153,6 +160,7 @@ class ServiceProviderModel {
   static ServiceProviderModel fake() => ServiceProviderModel(
     id: '1',
     name: 'Abdelaziz Mohamed',
+    email: 'abdelaziz@example.com', // ← جديد
     role: AccountType.provider,
     sector: Sector.elBald,
     jobTitle: ['Flutter Dev'],

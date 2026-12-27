@@ -6,7 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:elbalad_app/core/app/failure/app_failure.dart';
 import 'package:elbalad_app/core/app/model/service_provider_model.dart';
 import 'package:elbalad_app/core/app/constant/data/app_list.dart';
-import 'package:elbalad_app/core/services/herfa_service.dart';
+import 'package:elbalad_app/core/services/home_service.dart';
 import 'package:elbalad_app/features/home/domin/repo/home_repo.dart';
 
 class HomeRepoImpl implements HomeRepo {

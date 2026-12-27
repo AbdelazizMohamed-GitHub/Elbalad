@@ -1,3 +1,4 @@
+import 'package:elbalad_app/core/widget/block_filter_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -138,32 +139,32 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
     );
   }
 
-  Widget _buildRecentHistory() {
+  Widget _buildRecentHistory(List<ServiceProviderModel> recent) {
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              Expanded(
+              const Expanded(
                 child: Text(
                   'آخر الحرفيين اللي زرتهم',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
-              TextButton(onPressed: widget.onClearHistory, child: Text('مسح')),
+              TextButton(
+                onPressed: widget.onClearHistory,
+                child: const Text('مسح'),
+              ),
             ],
           ),
         ),
         Expanded(
           child: ListView.separated(
-            itemCount: widget.recentHerafis.length,
+            itemCount: recent.length,
             separatorBuilder: (_, _) => const SizedBox(height: 4),
             itemBuilder: (context, index) {
-              final elBald = widget.recentHerafis[index];
+              final elBald = recent[index];
 
               return ListTile(
                 onTap: () => _openHerafi(elBald),
@@ -186,20 +187,28 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
 
   Widget _buildHistoryState() {
     if (widget.historyLoadFailed) {
-      return Center(child: Text('تعذر تحميل سجل البحث'));
+      return const Center(child: Text('تعذر تحميل سجل البحث'));
     }
 
     if (widget.isHistoryLoading) {
       return const Center(child: CircularProgressIndicator());
     }
 
-    if (widget.recentHerafis.isEmpty) {
-      return Center(
-        child: Text('ابدأ البحث', style: const TextStyle(fontSize: 16)),
-      );
-    }
+    return BlockedFilter(
+      builder: (blocked) {
+        final recent = widget.recentHerafis
+            .where((p) => !blocked.contains(p.id))
+            .toList();
 
-    return _buildRecentHistory();
+        if (recent.isEmpty) {
+          return const Center(
+            child: Text('ابدأ البحث', style: TextStyle(fontSize: 16)),
+          );
+        }
+
+        return _buildRecentHistory(recent);
+      },
+    );
   }
 
   @override
@@ -207,15 +216,23 @@ class _CustomSearchResultListState extends State<CustomSearchResultList> {
     return BlocBuilder<SearchCubit, SearchState>(
       builder: (context, state) {
         if (state is SearchSucess) {
-          return Expanded(child: _buildSearchResults(state.searchResults));
+          return Expanded(
+            child: BlockedFilter(
+              builder: (blocked) => _buildSearchResults(
+                state.searchResults
+                    .where((p) => !blocked.contains(p.id))
+                    .toList(),
+              ),
+            ),
+          );
         }
 
         if (state is SearchFailure) {
-          return Expanded(
+          return const Expanded(
             child: Center(
               child: Text(
                 'لا توجد نتائج مطابقة للبحث',
-                style: const TextStyle(fontSize: 16),
+                style: TextStyle(fontSize: 16),
               ),
             ),
           );

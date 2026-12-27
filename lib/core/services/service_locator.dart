@@ -4,7 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:elbalad_app/core/services/auth_service.dart';
-import 'package:elbalad_app/core/services/herfa_service.dart';
+import 'package:elbalad_app/core/services/home_service.dart';
 import 'package:elbalad_app/core/services/location_service.dart';
 import 'package:elbalad_app/core/services/user_service.dart';
 import 'package:elbalad_app/features/auth/data/auth_repo_impl.dart';

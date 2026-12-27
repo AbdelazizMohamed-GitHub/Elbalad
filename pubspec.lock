@@ -486,6 +486,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.4.2"
+  flutter_expandable_fab:
+    dependency: "direct main"
+    description:
+      name: flutter_expandable_fab
+      sha256: fdcab005a453fa452fa68e24031cedfeb811d5bd13513fa3caa6bb3b2097353b
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.0"
   flutter_launcher_icons:
     dependency: "direct main"
     description:
@@ -1410,6 +1418,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.12.1"
+  star_menu:
+    dependency: "direct main"
+    description:
+      name: star_menu
+      sha256: "12179c504ca6fbe0be59a84f79ba8e3bd56be01b14a642526f7beec883de4a72"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.0.2"
   storage_client:
     dependency: transitive
     description:

@@ -1,3 +1,4 @@
+import 'package:elbalad_app/features/profile/presention/widget/custom_profile_detail_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -78,6 +79,13 @@ class _CustomAccountManagementWidgetState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('إدارة الحساب', style: AppStyles.text20Bold),
+            CustomProfileDetailTileWidget(
+              icon: Icons.block,
+              label: 'المحظورين',
+              value: "شاشة المحظورين",
+              ontap: () => context.push(AppRoutes.block),
+            ),
+
             const SizedBox(height: 16),
             _buildLogoutButton(isDeleting),
             const SizedBox(height: 20),

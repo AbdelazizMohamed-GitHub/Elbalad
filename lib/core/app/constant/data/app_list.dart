@@ -4,15 +4,15 @@ import 'package:elbalad_app/core/app/constant/assets/app_image.dart';
 
 enum AccountType { client, provider }
 
-enum Sector { elBald, doctor, trasport, engineer, teacher }
+enum Sector { elBald, doctor, trasport, teacher, engineer }
 
 extension SectorX on Sector {
   List<ServiceCategoryModel> get serviceCategories => switch (this) {
     Sector.elBald => AppList.fanyList,
     Sector.doctor => AppList.doctorList,
     Sector.trasport => AppList.trasportList,
-    Sector.engineer => AppList.engineerList,
     Sector.teacher => AppList.teacherList,
+    Sector.engineer => AppList.engineerList,
   };
 }
 

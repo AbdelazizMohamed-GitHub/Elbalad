@@ -15,4 +15,5 @@ class AppRoutes {
   static const String editProfile = '/editProfile';
   static const String privacy = '/privacy';
   static const String settings = '/settings';
+  static const String block = '/block';
 }

@@ -46,6 +46,5 @@ app.*.map.json
 .widget_preview/
 lib/testApp
 lib/core/app/utils/app_keys.dart
-
-
+android/key.properties
 

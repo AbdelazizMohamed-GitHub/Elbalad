@@ -1,3 +1,6 @@
+import 'package:elbalad_app/core/app/constant/data/app_constantat.dart';
+import 'package:elbalad_app/core/widget/custom_snakbar_widget.dart';
+import 'package:elbalad_app/features/auth/presention/widget/privacy_consent_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -13,37 +16,32 @@ import 'package:elbalad_app/core/widget/cutom_button.dart';
 import 'package:elbalad_app/features/auth/presention/cubits/email_password_cubit/email_and_password_cubit.dart';
 import 'package:elbalad_app/features/auth/presention/widget/custom_service_provider_body.dart';
 import 'package:elbalad_app/features/auth/presention/widget/custom_togle_user_or_provider_button_widget.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class CustomEmailPasswordBody extends StatefulWidget {
   const CustomEmailPasswordBody({super.key, required this.isLoading});
+
   final bool isLoading;
+
   @override
-  State<CustomEmailPasswordBody> createState() => _CustomGoogleBodyState();
+  State<CustomEmailPasswordBody> createState() =>
+      _CustomEmailPasswordBodyState();
 }
 
-class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
-  late TextEditingController nameController;
-  late TextEditingController phoneController;
-  late TextEditingController emailController;
-  late TextEditingController passwordController;
+class _CustomEmailPasswordBodyState extends State<CustomEmailPasswordBody> {
+  final nameController = TextEditingController();
+  final phoneController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
-  bool isLoading = false;
+  final formKey = GlobalKey<FormState>();
+
   bool isServiceProvider = true;
   Sector selectedSector = Sector.elBald;
   String? selectCategory;
-  final formKey = GlobalKey<FormState>();
   bool obscureText = true;
+  bool _accepted = false; // ← جديد
   AutovalidateMode vali = AutovalidateMode.disabled;
-
-  @override
-  void initState() {
-    super.initState();
-    isLoading = widget.isLoading;
-    nameController = TextEditingController();
-    phoneController = TextEditingController();
-    emailController = TextEditingController();
-    passwordController = TextEditingController();
-  }
 
   @override
   void dispose() {
@@ -51,12 +49,13 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
     phoneController.dispose();
     emailController.dispose();
     passwordController.dispose();
-
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final loading = widget.isLoading; // ← مصدر واحد للحقيقة
+
     return Form(
       key: formKey,
       autovalidateMode: vali,
@@ -67,10 +66,8 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
             text: 'الاسم بالكامل',
             textController: nameController,
             kType: TextInputType.name,
-            enabled: !isLoading,
-            validator: (val) {
-              return AppValidate.name(val);
-            },
+            enabled: !loading,
+            validator: (val) => AppValidate.name(val),
           ),
           const SizedBox(height: 10),
           CustomTextForm(
@@ -78,14 +75,12 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
             text: 'رقم الهاتف',
             textController: phoneController,
             kType: TextInputType.phone,
-            enabled: !isLoading,
-            validator: (val) {
-              return AppValidate.phone(val);
-            },
+            enabled: !loading,
+            validator: (val) => AppValidate.phone(val),
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           AbsorbPointer(
-            absorbing: isLoading,
+            absorbing: loading,
             child: CustomTogleUserOrProviderButtonWidget(
               selectedRole: true,
               onChanged: (isProvider) {
@@ -94,7 +89,7 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
             ),
           ),
           const SizedBox(height: 12),
-          if (isServiceProvider) ...[
+          if (isServiceProvider)
             CustomServiceProviderBody(
               selectedSector: selectedSector,
               onSectorChanged: (val) {
@@ -107,89 +102,57 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
                 selectCategory = categ;
               },
             ),
-          ],
           const SizedBox(height: 12),
           CustomTextForm(
             pIcon: Icons.email_outlined,
             text: 'ادخل البريد الالكتروني',
             textController: emailController,
             kType: TextInputType.emailAddress,
-            enabled: !isLoading,
-            validator: (val) {
-              return AppValidate.email(val);
-            },
+            enabled: !loading,
+            validator: (val) => AppValidate.email(val),
           ),
           const SizedBox(height: 12),
           CustomTextForm(
             text: 'ادخل الباسورد',
             textController: passwordController,
             kType: TextInputType.text,
-            enabled: !isLoading,
+            enabled: !loading,
             obscureText: obscureText,
-            validator: (val) {
-              return AppValidate.password(val);
-            },
+            validator: (val) => AppValidate.password(val),
             pIcon: Icons.lock,
             sIcon: IconButton(
               tooltip: obscureText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور',
               onPressed: () => setState(() => obscureText = !obscureText),
-
               icon: Icon(obscureText ? Icons.visibility : Icons.visibility_off),
             ),
           ),
-          SizedBox(height: 20),
+          const SizedBox(height: 12),
+          PrivacyConsentField(
+            onOpenPolicy: _openPrivacyPolicy,
+            onChanged: (v) => setState(() => _accepted = v),
+          ),
+          const SizedBox(height: 20),
           CustomButton(
-            onPressed: () async {
-              if (formKey.currentState!.validate()) {
-                FocusScope.of(context).unfocus();
-                if (isServiceProvider) {
-                  final provider = ServiceProviderModel(
-                    sector: selectedSector,
-                    id: '',
-                    name: nameController.text.trim(),
-                    phoneNumber: phoneController.text.trim(),
-
-                    jobTitle: selectCategory != null ? [selectCategory!] : null,
-                    role: AccountType.provider,
-                  );
-                  await context
-                      .read<EmailAndPasswordCubit>()
-                      .signUpServiceProvider(
-                        provider: provider,
-                        email: emailController.text.trim(),
-                        password: passwordController.text.trim(),
-                      );
-                } else {
-                  final user = UserModel(
-                    id: '',
-                    name: nameController.text.trim(),
-                    phone: phoneController.text.trim(),
-                    email: emailController.text.trim(),
-                  );
-                  await context.read<EmailAndPasswordCubit>().signUpUser(
-                    user: user,
-                    email: emailController.text.trim(),
-                    password: passwordController.text.trim(),
-                  );
-                }
-              } else {
-                setState(() => vali = AutovalidateMode.always);
-              }
-            },
-            isLoading: widget.isLoading,
-            text: widget.isLoading ? 'جاري انشاء الحساب' : 'ْانشاء الحساب',
+            onPressed: (!_accepted)
+                ? () => CustomSnackBarWidget.showToast(
+                    type: SnackBarType.warning,
+                    message: 'لازم توافق على سياسة الخصوصية ',
+                  )
+                : !loading
+                ? _submit
+                : null,
+            isLoading: loading,
+            text: loading ? 'جاري انشاء الحساب' : 'ْانشاء الحساب',
             color: AppColors.secondaryColor,
             textStyle: AppStyles.text16BoldWhite,
           ),
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text('هل لديك حساب؟', style: AppStyles.text20Regular),
               TextButton(
-                onPressed: () {
-                  context.push(AppRoutes.signIn);
-                },
+                onPressed: () => context.push(AppRoutes.signIn),
                 child: Text('تسجيل الدخول', style: AppStyles.text20BoldGold),
               ),
             ],
@@ -197,5 +160,62 @@ class _CustomGoogleBodyState extends State<CustomEmailPasswordBody> {
         ],
       ),
     );
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    try {
+      final ok = await launchUrl(
+        Uri.parse(AppConstantat.appPrivcyPolicyUrl),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!ok && mounted) {
+        _showSnack('مش قادر يفتح سياسة الخصوصية');
+      }
+    } catch (_) {
+      if (mounted) _showSnack('حصل خطأ، حاول تاني');
+    }
+  }
+
+  void _showSnack(String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _submit() async {
+    if (!formKey.currentState!.validate()) {
+      setState(() => vali = AutovalidateMode.always);
+      return;
+    }
+
+    FocusScope.of(context).unfocus();
+
+    if (isServiceProvider) {
+      final provider = ServiceProviderModel(
+        sector: selectedSector,
+        id: '',
+        name: nameController.text.trim(),
+        phoneNumber: phoneController.text.trim(),
+        jobTitle: selectCategory != null ? [selectCategory!] : null,
+        role: AccountType.provider,
+      );
+      await context.read<EmailAndPasswordCubit>().signUpServiceProvider(
+        provider: provider,
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+      );
+    } else {
+      final user = UserModel(
+        id: '',
+        name: nameController.text.trim(),
+        phone: phoneController.text.trim(),
+        email: emailController.text.trim(),
+      );
+      await context.read<EmailAndPasswordCubit>().signUpUser(
+        user: user,
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+      );
+    }
   }
 }

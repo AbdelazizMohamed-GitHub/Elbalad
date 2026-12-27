@@ -69,6 +69,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
       });
       _mapController.move(location, 16);
     } on CurrentLocationException catch (error) {
+      if (!mounted) return;
       LocationFailure.show(
         context: context,
         failure: error.failure,
@@ -110,11 +111,11 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                     TileLayer(
                       urlTemplate:
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: 'com.example.elbalad_app',
+                      userAgentPackageName: 'com.abdelazizdewedar.elbalad',
                       tileProvider: NetworkTileProvider(
                         headers: {
                           'User-Agent':
-                              'Herafi/1.0.0 (+https://github.com/AbdelazizMohamed-GitHub/elbalad_app)',
+                              'elBalad/1.0.0 (com.abdelazizdewedar.elbalad; +https://github.com/AbdelazizMohamed-GitHub/elbalad_app)',
                         },
                       ),
                     ),

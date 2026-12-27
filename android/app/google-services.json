@@ -7,17 +7,17 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:317521341923:android:41d35392a71976e3d044d6",
+        "mobilesdk_app_id": "1:317521341923:android:cde9e54b8da68b06d044d6",
         "android_client_info": {
-          "package_name": "com.example.elbalad_app"
+          "package_name": "com.abdelazizdewedar.elbalad"
         }
       },
       "oauth_client": [
         {
-          "client_id": "317521341923-q26sds80ue9u0viknsqqn4qm83g7h5fc.apps.googleusercontent.com",
+          "client_id": "317521341923-417vm2aalk37ugsl58rojhh79bigsee4.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.elbalad_app",
+            "package_name": "com.abdelazizdewedar.elbalad",
             "certificate_hash": "c3bff2495c2c514d308245ce7c739f4658715078"
           }
         },

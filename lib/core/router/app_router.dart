@@ -1,4 +1,5 @@
 import 'package:elbalad_app/features/home/presention/screen/sector_screen.dart';
+import 'package:elbalad_app/features/settings/presention/screen/block_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -73,6 +74,12 @@ final appRouter = GoRouter(
         final fanyList = state.extra as List<ServiceProviderModel>?;
 
         return SearchResultScreen(elBaldResultList: fanyList ?? []);
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.block,
+      builder: (context, state) {
+        return BlockedUsersScreen();
       },
     ),
     ShellRoute(
