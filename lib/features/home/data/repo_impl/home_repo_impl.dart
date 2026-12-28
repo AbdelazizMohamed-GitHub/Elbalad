@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:io';
-
 import 'package:dartz/dartz.dart';
 import 'package:elbalad_app/core/app/utils/app_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';

@@ -65,7 +65,7 @@ class _CustomGoogleBodyState extends State<CustomGoogleBody> {
           ),
           const SizedBox(height: 10),
           CustomTextForm(
-            pIcon: Icons.phone,
+            pIcon: Icons.phone_android,
             text: 'رقم الهاتف',
             textController: phoneController,
             kType: TextInputType.phone,

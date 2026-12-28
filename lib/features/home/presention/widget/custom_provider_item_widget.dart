@@ -15,19 +15,6 @@ class CustomProviderItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reviewCount = provider.reviewsCount;
-    final reviewCountLabel = reviewCount == 0
-        ? 'لا توجد تقييمات'
-        : reviewCount == 1
-        ? 'تقييم واحد'
-        : reviewCount == 2
-        ? 'تقييمان'
-        : reviewCount % 100 >= 3 && reviewCount % 100 <= 10
-        ? '$reviewCount تقييمات'
-        : reviewCount % 100 >= 11 && reviewCount % 100 <= 99
-        ? '$reviewCount تقييمًا'
-        : '$reviewCount تقييم';
-
     return GestureDetector(
       onTap: () {
         context.push(AppRoutes.profile, extra: provider);
@@ -67,6 +54,14 @@ class CustomProviderItemWidget extends StatelessWidget {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          if (provider.reviewsCount > 10 &&
+                              provider.rating >= 4)
+                            Icon(
+                              Icons.verified,
+                              color: AppColors.secondaryColor,
+                              size: 20,
+                            ),
+                          SizedBox(width: 4),
                           Text(
                             provider.name,
                             style: AppStyles.text16Bold,
@@ -74,11 +69,33 @@ class CustomProviderItemWidget extends StatelessWidget {
                             maxLines: 1,
                           ),
                           Spacer(),
-                          const Icon(Icons.star, color: Colors.amber, size: 16),
-                          const SizedBox(width: 4),
-                          Text(
-                            '${NumberFormat.decimalPattern(Localizations.localeOf(context).toString()).format(provider.rating)} $reviewCountLabel',
-                            style: AppStyles.text12Bold,
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.secondaryColor.withValues(
+                                alpha: 0.3,
+                              ),
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.star,
+                                  color: Colors.amber,
+                                  size: 16,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  NumberFormat.decimalPattern(
+                                    Localizations.localeOf(context).toString(),
+                                  ).format(provider.rating),
+                                  style: AppStyles.text12Bold,
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),

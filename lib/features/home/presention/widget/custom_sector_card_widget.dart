@@ -52,11 +52,12 @@ class CustomSectorCardWidget extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(info.name, style: AppStyles.text20Bold),
-                          const SizedBox(height: 2),
+                          SizedBox(width: 8),
                           Text(countLabel, style: AppStyles.text12BoldGold),
                         ],
                       ),

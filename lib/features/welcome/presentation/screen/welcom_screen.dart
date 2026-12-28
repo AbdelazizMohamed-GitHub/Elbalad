@@ -107,7 +107,7 @@ class WelcomeScreen extends StatelessWidget {
                         children: [
                           ListTile(
                             title: Text(
-                              'أنا حرفي',
+                              ' أنا مقدم خدمة',
                               style: AppStyles.text20Bold,
                             ),
                             trailing: Icon(
@@ -117,7 +117,7 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'ابحث عن حرفيين موثوقين للمهام المنزلية',
+                            'سجل مهنتك وخلي العملاء يوصلولك',
                             style: AppStyles.text16Bold,
                           ),
                           SizedBox(height: 12),
@@ -127,7 +127,7 @@ class WelcomeScreen extends StatelessWidget {
                             onPressed: () {
                               context.push(AppRoutes.signUp);
                             },
-                            text: 'اختر كحرفي',
+                            text: 'اختر كمقدم خدمة',
                             color: AppColors.secondaryColor,
                             textStyle: AppStyles.text16BoldWhite,
                           ),

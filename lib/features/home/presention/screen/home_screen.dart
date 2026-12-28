@@ -11,44 +11,47 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: const Text('الرئيسية'),
-        actions: [
-          FirebaseAuth.instance.currentUser == null
-              ? IconButton(
-                  onPressed: () =>
-                      context.push(AppRoutes.settings, extra: true),
-                  icon: const Icon(
-                    Icons.settings_outlined,
-                    color: Colors.white,
-                    size: 26,
-                  ),
-                )
-              : Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 12),
-                  child: GestureDetector(
-                    onTap: () => context.push(AppRoutes.profile),
-                    child: const CircleAvatar(
-                      radius: 17,
-                      backgroundImage: AssetImage(AppImage.emptyUserPicture),
+    return SafeArea(
+      top: false,
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          title: const Text('الرئيسية'),
+          actions: [
+            FirebaseAuth.instance.currentUser == null
+                ? IconButton(
+                    onPressed: () =>
+                        context.push(AppRoutes.settings, extra: true),
+                    icon: const Icon(
+                      Icons.settings_outlined,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                  )
+                : Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 12),
+                    child: GestureDetector(
+                      onTap: () => context.push(AppRoutes.profile),
+                      child: const CircleAvatar(
+                        radius: 17,
+                        backgroundImage: AssetImage(AppImage.emptyUserPicture),
+                      ),
                     ),
                   ),
-                ),
-        ],
-      ),
-      body: ListView.separated(
-        padding: const EdgeInsets.only(
-          top: 16,
-          left: 16,
-          right: 16,
-          bottom: 28,
+          ],
         ),
-        itemCount: Sector.values.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 16),
-        itemBuilder: (context, index) =>
-            CustomSectorCardWidget(sector: Sector.values[index]),
+        body: ListView.separated(
+          padding: const EdgeInsets.only(
+            top: 16,
+            left: 16,
+            right: 16,
+            bottom: 28,
+          ),
+          itemCount: Sector.values.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 16),
+          itemBuilder: (context, index) =>
+              CustomSectorCardWidget(sector: Sector.values[index]),
+        ),
       ),
     );
   }

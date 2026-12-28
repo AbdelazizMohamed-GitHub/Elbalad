@@ -1,4 +1,6 @@
+import 'package:elbalad_app/core/app/constant/assets/app_image.dart';
 import 'package:elbalad_app/core/widget/block_filter_widget.dart';
+import 'package:elbalad_app/core/widget/custom_error_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elbalad_app/core/app/constant/data/app_list.dart';
@@ -16,6 +18,28 @@ class CustomHomeList extends StatelessWidget {
       builder: (context, state) {
         if (state is GetHomeDataLoading) {
           return SliverFillRemaining(child: const CustomHomeLoadingWidget());
+        }
+        if (state is HomeError) {
+          return SliverFillRemaining(
+            hasScrollBody: false,
+            child: Column(
+              children: [
+                if (state.failure.isNoInternet)
+                  Image.asset(
+                    AppImage.noInternet,
+                    width: 260,
+                    height: 300,
+                    fit: BoxFit.cover,
+                  ),
+                CustomErrorWidget(
+                  isHome: true,
+                  errorMessage: state.failure.message.toString(),
+                  onRetry: () => context.read<HomeCubit>().getHomeData(),
+                ),
+                SizedBox(height: 24),
+              ],
+            ),
+          );
         }
 
         if (state is HomeLoaded) {
