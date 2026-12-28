@@ -14,11 +14,19 @@
       },
       "oauth_client": [
         {
-          "client_id": "317521341923-417vm2aalk37ugsl58rojhh79bigsee4.apps.googleusercontent.com",
+          "client_id": "317521341923-hnqc51d1q7iae23e8gfdphja76utl0ej.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.abdelazizdewedar.elbalad",
-            "certificate_hash": "c3bff2495c2c514d308245ce7c739f4658715078"
+            "certificate_hash": "1d213c7ae25e8cc62f55fef367be6d6ceff5a506"
+          }
+        },
+        {
+          "client_id": "317521341923-rrpohhr0a4khgqlh8noddvtka2vrknfd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.abdelazizdewedar.elbalad",
+            "certificate_hash": "02729ab67414ad14a6528db5bf53ce6c29cf006f"
           }
         },
         {

@@ -75,7 +75,7 @@ jobs:
         run: flutter build appbundle --release
 
       - name: Upload App Bundle
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         uses: actions/upload-artifact@v4
         with:
           name: app-release
@@ -87,5 +87,5 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_JSON_KEY }}
           packageName: com.abdelazizdewedar.elbalad # غيّر ده لـ applicationId بتاعك
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
-          track: internal # أو production / alpha / beta
+          tracks: alpha # أو production / alpha / beta
           status: completed # أو draft لو عايزه ينزل مسودة الأول
