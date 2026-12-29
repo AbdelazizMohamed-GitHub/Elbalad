@@ -1,3 +1,5 @@
+
+import 'package:elbalad_app/core/widget/custom_snakbar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -28,6 +30,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
   late TextEditingController emailController;
   late TextEditingController passwordController;
   bool obscureText = true;
+  final formKey = GlobalKey<FormState>();
   @override
   void initState() {
     super.initState();
@@ -50,115 +53,133 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
         title: const Text('تسجيل الدخول'),
         leading: CustomBackButton(),
       ),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: Card(
-              margin: const EdgeInsets.all(12),
+      body: Form(
+        key: formKey,
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Card(
+                margin: const EdgeInsets.all(12),
 
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 8),
-                    Text(
-                      'اختر طريقة تسجيل الدخول',
-                      style: AppStyles.text16Bold,
-                    ),
-                    const SizedBox(height: 8),
-                    CustomTextForm(
-                      pIcon: Icons.email_outlined,
-                      text: 'ادخل البريد الالكتروني',
-                      textController: emailController,
-                      kType: TextInputType.emailAddress,
-                      enabled: !widget.isEmailLoading,
-                      validator: (val) {
-                        return AppValidate.email(val);
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    CustomTextForm(
-                      text: 'ادخل الباسورد',
-                      textController: passwordController,
-                      kType: TextInputType.text,
-                      enabled: !widget.isEmailLoading,
-                      obscureText: obscureText,
-                      validator: (val) {
-                        return AppValidate.password(val);
-                      },
-                      pIcon: Icons.lock,
-                      sIcon: IconButton(
-                        tooltip: obscureText
-                            ? 'إظهار كلمة المرور'
-                            : 'إخفاء كلمة المرور',
-                        onPressed: () =>
-                            setState(() => obscureText = !obscureText),
-
-                        icon: Icon(
-                          obscureText ? Icons.visibility : Icons.visibility_off,
-                        ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 24,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 8),
+                      Text(
+                        'اختر طريقة تسجيل الدخول',
+                        style: AppStyles.text16Bold,
                       ),
-                    ),
-                    SizedBox(height: 20),
-                    CustomButton(
-                      isLoading: widget.isEmailLoading,
-                      onPressed: widget.isgoogleLoading
-                          ? null
-                          : () => context.read<EmailAndPasswordCubit>().login(
-                              email: emailController.text.trim(),
-                              password: passwordController.text.trim(),
-                            ),
-                      text: widget.isEmailLoading
-                          ? 'جاري تسجيل الدخول'
-                          : 'تسجيل الدخول',
-                      color: AppColors.secondaryColor,
-                      textStyle: AppStyles.text16BoldWhite,
-                    ),
+                      const SizedBox(height: 8),
+                      CustomTextForm(
+                        pIcon: Icons.email_outlined,
+                        text: 'ادخل البريد الالكتروني',
+                        textController: emailController,
+                        kType: TextInputType.emailAddress,
+                        enabled: !widget.isEmailLoading,
+                        validator: (val) {
+                          return AppValidate.email(val);
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      CustomTextForm(
+                        text: 'ادخل الباسورد',
+                        textController: passwordController,
+                        kType: TextInputType.text,
+                        enabled: !widget.isEmailLoading,
+                        obscureText: obscureText,
+                        validator: (val) {
+                          return AppValidate.password(val);
+                        },
+                        pIcon: Icons.lock,
+                        sIcon: IconButton(
+                          tooltip: obscureText
+                              ? 'إظهار كلمة المرور'
+                              : 'إخفاء كلمة المرور',
+                          onPressed: () =>
+                              setState(() => obscureText = !obscureText),
 
-                    // ...
-                    Row(
-                      children: [
-                        Expanded(child: Divider(height: 60)),
-                        Text("أو", style: AppStyles.text18Bold),
-                        Expanded(child: Divider()),
-                      ],
-                    ),
-                    CustomButton(
-                      isLoading: widget.isgoogleLoading,
-                      onPressed: widget.isEmailLoading
-                          ? null
-                          : () => context.read<GoogleCubit>().login(),
-                      text: 'المتابعة بجوجل',
-                      color: AppColors.primaryColor,
-                      textStyle: AppStyles.text16BoldWhite,
-                      buttonIcon: Image.asset(AppImage.google, height: 24),
-                    ),
-
-                    SizedBox(height: 24),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'هل ليس لديك حساب؟',
-                          style: AppStyles.text20Regular,
-                        ),
-                        TextButton(
-                          onPressed: () {
-                            context.push(AppRoutes.signUp);
-                          },
-                          child: Text(
-                            ' ءانشاء حساب',
-                            style: AppStyles.text20BoldGold,
+                          icon: Icon(
+                            obscureText
+                                ? Icons.visibility
+                                : Icons.visibility_off,
                           ),
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      SizedBox(height: 20),
+                      CustomButton(
+                        isLoading: widget.isEmailLoading,
+                        onPressed: widget.isgoogleLoading
+                            ? null
+                            : () async {
+                                if (formKey.currentState!.validate()) {
+                                  await context
+                                      .read<EmailAndPasswordCubit>()
+                                      .login(
+                                        email: emailController.text.trim(),
+                                        password: passwordController.text
+                                            .trim(),
+                                      );
+                                } else {
+                                  CustomSnackBarWidget.show(
+                                    context,
+                                    message:
+                                        'الرجاء إدخال البريد الإلكتروني وكلمة المرور بشكل صحيح',
+                                  );
+                                }
+                              },
+                        text: widget.isEmailLoading
+                            ? 'جاري تسجيل الدخول'
+                            : 'تسجيل الدخول',
+                        color: AppColors.secondaryColor,
+                        textStyle: AppStyles.text16BoldWhite,
+                      ),
+
+                      // ...
+                      Row(
+                        children: [
+                          Expanded(child: Divider(height: 60)),
+                          Text("أو", style: AppStyles.text18Bold),
+                          Expanded(child: Divider()),
+                        ],
+                      ),
+                      CustomButton(
+                        isLoading: widget.isgoogleLoading,
+                        onPressed: widget.isEmailLoading
+                            ? null
+                            : () => context.read<GoogleCubit>().login(),
+                        text: 'المتابعة بجوجل',
+                        color: AppColors.primaryColor,
+                        textStyle: AppStyles.text16BoldWhite,
+                        buttonIcon: Image.asset(AppImage.google, height: 24),
+                      ),
+
+                      SizedBox(height: 24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            'هل ليس لديك حساب؟',
+                            style: AppStyles.text20Regular,
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              context.push(AppRoutes.signUp);
+                            },
+                            child: Text(
+                              ' ءانشاء حساب',
+                              style: AppStyles.text20BoldGold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
