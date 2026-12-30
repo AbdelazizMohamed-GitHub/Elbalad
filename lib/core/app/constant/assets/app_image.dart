@@ -53,10 +53,12 @@ class AppImage {
   static const String satelliteTv = 'assets/category/fany/satellite_tv.svg';
   static const String takyef = 'assets/category/fany/takyef.svg';
   static const String zgag = 'assets/category/fany/zgag.svg';
+  static const String woodPainting = 'assets/category/fany/wood_painting.svg';
 
   ///////// Transport Image
   static const String rob3Naql = 'assets/category/transport/rob3_naql.svg';
   static const String delivery = 'assets/category/transport/delivery.svg';
+  static const String tuktuk = 'assets/category/transport/tuktuk.svg';
   static const String mashaweer = 'assets/category/transport/mashaweer.svg';
 
   //////////////////// allEngineer

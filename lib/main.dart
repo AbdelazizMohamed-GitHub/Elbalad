@@ -3,6 +3,7 @@ import 'package:elbalad_app/core/services/service_locator.dart';
 import 'package:elbalad_app/elbalad_app.dart';
 import 'package:elbalad_app/firebase_options.dart';
 import 'package:elbalad_app/observer.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,6 +22,8 @@ void main() async {
   await Supabase.initialize(
     url: AppKeys.supbaseUrl,
     publishableKey: AppKeys.supbaseApiKey,
+    accessToken: () async =>
+        await FirebaseAuth.instance.currentUser?.getIdToken(),
   );
   setupServiceLocator();
 

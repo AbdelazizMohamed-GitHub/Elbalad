@@ -8,17 +8,26 @@ class SearchRepoImpl implements SearchRepo {
     required List<ServiceProviderModel> allHerafiList,
     required String selectedCategory,
   }) {
-    // Filter the list of ServiceProviderModel based on the search query and selected category
-    final filteredList = allHerafiList.where((elBald) {
-      final matchesQuery = elBald.name.toLowerCase().contains(
-        query.toLowerCase(),
-      );
+    final words = _normalize(
+      query,
+    ).split(RegExp(r'\s+')).where((word) => word.isNotEmpty).toList();
+
+    return allHerafiList.where((elBald) {
+      final text = _normalize('${elBald.name} ${elBald.description ?? ''}');
+      final matchesQuery = words.isEmpty || words.any(text.contains);
+
       final matchesCategory =
           selectedCategory == 'الكل' ||
-          elBald.jobTitle!.toList().contains(selectedCategory);
+          (elBald.jobTitle?.contains(selectedCategory) ?? false);
+
       return matchesQuery && matchesCategory;
     }).toList();
-
-    return filteredList;
   }
+
+  String _normalize(String text) => text
+      .toLowerCase()
+      .replaceAll(RegExp(r'[\u064B-\u0652\u0640]'), '')
+      .replaceAll(RegExp('[أإآ]'), 'ا')
+      .replaceAll('ة', 'ه')
+      .replaceAll('ى', 'ي');
 }

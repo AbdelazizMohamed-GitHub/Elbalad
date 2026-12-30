@@ -84,7 +84,7 @@ class _CustomAccountManagementWidgetState
             CustomProfileDetailTileWidget(
               icon: Icons.email_outlined,
               label: 'البريد الالكتروني',
-              value: FirebaseAuth.instance.currentUser!.email.toString(),
+              value: FirebaseAuth.instance.currentUser?.email.toString() ?? " ",
               ontap: () => context.push(AppRoutes.block),
             ),
             CustomProfileDetailTileWidget(

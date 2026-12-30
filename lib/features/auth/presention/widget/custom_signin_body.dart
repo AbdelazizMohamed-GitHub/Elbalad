@@ -1,4 +1,3 @@
-import 'package:elbalad_app/core/widget/custom_snakbar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -30,6 +29,8 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
   late TextEditingController passwordController;
   bool obscureText = true;
   final formKey = GlobalKey<FormState>();
+  AutovalidateMode vali = AutovalidateMode.disabled;
+
   @override
   void initState() {
     super.initState();
@@ -54,6 +55,7 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
       ),
       body: Form(
         key: formKey,
+        autovalidateMode: vali,
         child: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -125,10 +127,8 @@ class _CustomSignInBodyState extends State<CustomSignInBody> {
                                             .trim(),
                                       );
                                 } else {
-                                  CustomSnackBarWidget.show(
-                                    context,
-                                    message:
-                                        'الرجاء إدخال البريد الإلكتروني وكلمة المرور بشكل صحيح',
+                                  setState(
+                                    () => vali = AutovalidateMode.always,
                                   );
                                 }
                               },

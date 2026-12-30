@@ -62,13 +62,15 @@ class CustomProviderItemWidget extends StatelessWidget {
                               size: 20,
                             ),
                           SizedBox(width: 4),
-                          Text(
-                            provider.name,
-                            style: AppStyles.text16Bold,
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
+                          Expanded(
+                            child: Text(
+                              provider.name,
+                              style: AppStyles.text16Bold,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ),
                           ),
-                          Spacer(),
+                          SizedBox(width: 8),
                           Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 8,
@@ -115,7 +117,7 @@ class CustomProviderItemWidget extends StatelessWidget {
                                     : Icons.location_off,
                               ),
                               SizedBox(
-                                width: 100,
+                                width: 130,
                                 child: Text(
                                   provider.location?.trim().isNotEmpty == true
                                       ? provider.location!

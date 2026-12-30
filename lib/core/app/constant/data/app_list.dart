@@ -57,9 +57,9 @@ class AppList {
       color: Color.fromARGB(255, 213, 216, 221),
     ),
     ServiceCategoryModel(
-      name: 'السباكة',
-      imagePath: AppImage.sabak,
-      color: Color(0xffEFF6FF),
+      name: 'النجارة',
+      imagePath: AppImage.nagar,
+      color: Color(0xffFFF7ED),
     ),
     ServiceCategoryModel(
       name: 'الكهرباء',
@@ -67,39 +67,14 @@ class AppList {
       color: Color(0xffFEFCE8),
     ),
     ServiceCategoryModel(
-      name: 'النجارة',
-      imagePath: AppImage.nagar,
-      color: Color(0xffFFF7ED),
-    ),
-    ServiceCategoryModel(
-      name: 'الدهانات',
-      imagePath: AppImage.dehan,
-      color: Color(0xffF0FDF4),
-    ),
-    ServiceCategoryModel(
-      name: 'الدش والشاشات',
-      imagePath: AppImage.satelliteTv,
-      color: Color(0xffF0E8E3),
-    ),
-    ServiceCategoryModel(
-      name: 'التكييف',
-      imagePath: AppImage.takyef,
-      color: Color(0xffE8E9E9),
-    ),
-    ServiceCategoryModel(
-      name: 'الزجاج',
-      imagePath: AppImage.zgag,
-      color: Color(0xffE1E7F2),
+      name: 'السباكة',
+      imagePath: AppImage.sabak,
+      color: Color(0xffEFF6FF),
     ),
     ServiceCategoryModel(
       name: 'المحارة',
       imagePath: AppImage.mehara,
       color: Color(0xffE7E8E8),
-    ),
-    ServiceCategoryModel(
-      name: 'الألوميتال',
-      imagePath: AppImage.almontal,
-      color: Color(0xffE2E8F3),
     ),
     ServiceCategoryModel(
       name: 'السيراميك',
@@ -109,6 +84,36 @@ class AppList {
     ServiceCategoryModel(
       name: 'جبس بورد',
       imagePath: AppImage.gebsboard,
+      color: Color(0xffF0E8E3),
+    ),
+    ServiceCategoryModel(
+      name: 'الدهانات',
+      imagePath: AppImage.dehan,
+      color: Color(0xffF0FDF4),
+    ),
+    ServiceCategoryModel(
+      name: 'دهان أخشاب',
+      imagePath: AppImage.woodPainting,
+      color: Color(0xffFFF7ED),
+    ),
+    ServiceCategoryModel(
+      name: 'الألوميتال',
+      imagePath: AppImage.almontal,
+      color: Color(0xffE2E8F3),
+    ),
+    ServiceCategoryModel(
+      name: 'الزجاج',
+      imagePath: AppImage.zgag,
+      color: Color(0xffE1E7F2),
+    ),
+    ServiceCategoryModel(
+      name: 'التكييف',
+      imagePath: AppImage.takyef,
+      color: Color(0xffE8E9E9),
+    ),
+    ServiceCategoryModel(
+      name: 'الدش والشاشات',
+      imagePath: AppImage.satelliteTv,
       color: Color(0xffF0E8E3),
     ),
     ServiceCategoryModel(
@@ -134,19 +139,19 @@ class AppList {
       color: Color(0xffF0FDF4),
     ),
     ServiceCategoryModel(
-      name: 'طب عام',
+      name: 'تمريض منزلي ',
       imagePath: AppImage.general,
       color: Color.fromARGB(255, 166, 168, 196),
-    ),
-    ServiceCategoryModel(
-      name: 'أسنان',
-      imagePath: AppImage.dentistry,
-      color: Color(0xffEFF6FF),
     ),
     ServiceCategoryModel(
       name: 'أطفال',
       imagePath: AppImage.pediatrics,
       color: Color(0xffFEF9C3),
+    ),
+    ServiceCategoryModel(
+      name: 'أسنان',
+      imagePath: AppImage.dentistry,
+      color: Color(0xffEFF6FF),
     ),
     ServiceCategoryModel(
       name: 'عظام',
@@ -211,6 +216,11 @@ class AppList {
       name: 'الكل',
       imagePath: AppImage.allFany,
       color: Color(0xffFFF1EC),
+    ),
+    ServiceCategoryModel(
+      name: 'توكتوك',
+      imagePath: AppImage.tuktuk,
+      color: Color(0xffECFDF5),
     ),
     ServiceCategoryModel(
       name: 'دليفري',

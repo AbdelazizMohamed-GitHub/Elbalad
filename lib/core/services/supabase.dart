@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:elbalad_app/core/app/utils/app_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseService {
@@ -12,9 +13,9 @@ class SupabaseService {
     required String fileExtension, // مثلا: 'jpg' أو 'png'
   }) async {
     try {
+      final uid = FirebaseAuth.instance.currentUser!.uid;
       final fileName =
-          '${DateTime.now().millisecondsSinceEpoch}.$fileExtension';
-
+          '$uid/${DateTime.now().millisecondsSinceEpoch}.$fileExtension';
       final response = await supabase.storage
           .from('users')
           .uploadBinary(

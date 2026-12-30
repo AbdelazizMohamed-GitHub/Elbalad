@@ -32,136 +32,152 @@ class CustomProfileHeaderWidget extends StatelessWidget {
           bottomLeft: Radius.circular(16),
         ),
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          GestureDetector(
-            onTap: () {
-              final imageUrl = serviceProvider.imageUrl;
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            GestureDetector(
+              onTap: () {
+                final imageUrl = serviceProvider.imageUrl;
 
-              if (imageUrl != null && imageUrl.trim().isNotEmpty) {
-                context.push(
-                  AppRoutes.imageViewer,
-                  extra: ImageViewerArgs(
-                    imageUrl: imageUrl,
-                    heroTag: 'profile-image-${serviceProvider.id}',
-                  ),
-                );
-              }
-            },
-            child: Hero(
-              tag: 'profile-image-${serviceProvider.id}',
-              child: CircleAvatar(
-                backgroundColor: Colors.white,
-                radius: 90,
-                child: ClipOval(
-                  child: CustomImageLoading(
-                    imageUrl: serviceProvider.imageUrl,
-                    width: 175,
-                    height: 175,
+                if (imageUrl != null && imageUrl.trim().isNotEmpty) {
+                  context.push(
+                    AppRoutes.imageViewer,
+                    extra: ImageViewerArgs(
+                      imageUrl: imageUrl,
+                      heroTag: 'profile-image-${serviceProvider.id}',
+                    ),
+                  );
+                }
+              },
+              child: Hero(
+                tag: 'profile-image-${serviceProvider.id}',
+                child: CircleAvatar(
+                  backgroundColor: Colors.white,
+                  radius: 90,
+                  child: ClipOval(
+                    child: CustomImageLoading(
+                      imageUrl: serviceProvider.imageUrl,
+                      width: 175,
+                      height: 175,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
 
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(serviceProvider.name, style: AppStyles.text20RegularWhite),
-              const SizedBox(width: 4),
-              if (serviceProvider.reviewsCount > 10 &&
-                  serviceProvider.rating >= 4)
-                Icon(Icons.verified, color: AppColors.secondaryColor, size: 20),
-            ],
-          ),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    serviceProvider.name,
+                    style: AppStyles.text20RegularWhite,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                if (serviceProvider.reviewsCount > 10 &&
+                    serviceProvider.rating >= 4)
+                  Icon(
+                    Icons.verified,
+                    color: AppColors.secondaryColor,
+                    size: 20,
+                  ),
+              ],
+            ),
 
-          serviceProvider.role != AccountType.client
-              ? Column(
-                  children: [
-                    CustomProviderJobtitleWidget(
-                      jobTitle: serviceProvider.jobTitle!,
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        RatingBar.icon(
-                          Icons.star_rounded,
-                          color: Colors.amber,
-                          unratedColor: Colors.white,
+            serviceProvider.role != AccountType.client
+                ? Column(
+                    children: [
+                      CustomProviderJobtitleWidget(
+                        jobTitle: serviceProvider.jobTitle!,
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          RatingBar.icon(
+                            Icons.star_rounded,
+                            color: Colors.amber,
+                            unratedColor: Colors.white,
 
-                          initialRating: serviceProvider.rating,
-                          itemSize: 20,
-                          allowHalfRating: true,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          serviceProvider.reviewsCount == 0
-                              ? 'لا توجد تقييمات'
-                              : serviceProvider.reviewsCount == 1
-                              ? 'تقييم واحد'
-                              : serviceProvider.reviewsCount == 2
-                              ? 'تقييمان'
-                              : serviceProvider.reviewsCount % 100 >= 3 &&
-                                    serviceProvider.reviewsCount % 100 <= 10
-                              ? '${serviceProvider.reviewsCount} تقييمات'
-                              : serviceProvider.reviewsCount % 100 >= 11 &&
-                                    serviceProvider.reviewsCount % 100 <= 99
-                              ? '${serviceProvider.reviewsCount} تقييمًا'
-                              : '${serviceProvider.reviewsCount} تقييم',
-                          style: AppStyles.text16BoldWhite,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CustomProfileButton(
-                          buttonText: 'اتصال',
-                          buttonTextStyle: AppStyles.text20Bold,
-                          buttonColor: Colors.white,
-                          buttonIcon: const Icon(Icons.phone),
-                          onTap: () {
-                            final phoneUrl = Uri.parse(
-                              'tel:${serviceProvider.phoneNumber}',
-                            );
-                            launchUrl(phoneUrl);
-                          },
-                        ),
-                        const SizedBox(width: 12),
-                        CustomProfileButton(
-                          buttonText: 'واتساب',
-                          buttonTextStyle: AppStyles.text20RegularWhite,
-                          buttonColor: AppColors.secondaryColor,
-                          buttonIcon: SvgPicture.asset(AppImage.whatsapp),
-                          onTap: () =>
-                              serviceProvider.whatsappNumber != null &&
-                                  serviceProvider.whatsappNumber?.isNotEmpty ==
-                                      true
-                              ? AppFunctions.openUrlFromExternalApplication(
-                                  context: context,
-                                  url: serviceProvider.whatsappNumber
-                                      .toString(),
-                                  type: ExternalApplicationUrlType.whats,
-                                )
-                              : AppFunctions.openUrlFromExternalApplication(
-                                  context: context,
-                                  url: serviceProvider.phoneNumber.toString(),
-                                  type: ExternalApplicationUrlType.whats,
-                                ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 24),
-                  ],
-                )
-              : SizedBox(height: 24),
-        ],
+                            initialRating: serviceProvider.rating,
+                            itemSize: 20,
+                            allowHalfRating: true,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            serviceProvider.reviewsCount == 0
+                                ? 'لا توجد تقييمات'
+                                : serviceProvider.reviewsCount == 1
+                                ? 'تقييم واحد'
+                                : serviceProvider.reviewsCount == 2
+                                ? 'تقييمان'
+                                : serviceProvider.reviewsCount % 100 >= 3 &&
+                                      serviceProvider.reviewsCount % 100 <= 10
+                                ? '${serviceProvider.reviewsCount} تقييمات'
+                                : serviceProvider.reviewsCount % 100 >= 11 &&
+                                      serviceProvider.reviewsCount % 100 <= 99
+                                ? '${serviceProvider.reviewsCount} تقييمًا'
+                                : '${serviceProvider.reviewsCount} تقييم',
+                            style: AppStyles.text16BoldWhite,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomProfileButton(
+                            buttonText: 'اتصال',
+                            buttonTextStyle: AppStyles.text20Bold,
+                            buttonColor: Colors.white,
+                            buttonIcon: const Icon(Icons.phone),
+                            onTap: () {
+                              final phoneUrl = Uri.parse(
+                                'tel:${serviceProvider.phoneNumber}',
+                              );
+                              launchUrl(phoneUrl);
+                            },
+                          ),
+                          const SizedBox(width: 12),
+                          CustomProfileButton(
+                            buttonText: 'واتساب',
+                            buttonTextStyle: AppStyles.text20RegularWhite,
+                            buttonColor: AppColors.secondaryColor,
+                            buttonIcon: SvgPicture.asset(AppImage.whatsapp),
+                            onTap: () =>
+                                serviceProvider.whatsappNumber != null &&
+                                    serviceProvider
+                                            .whatsappNumber
+                                            ?.isNotEmpty ==
+                                        true
+                                ? AppFunctions.openUrlFromExternalApplication(
+                                    context: context,
+                                    url: serviceProvider.whatsappNumber
+                                        .toString(),
+                                    type: ExternalApplicationUrlType.whats,
+                                  )
+                                : AppFunctions.openUrlFromExternalApplication(
+                                    context: context,
+                                    url: serviceProvider.phoneNumber.toString(),
+                                    type: ExternalApplicationUrlType.whats,
+                                  ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 24),
+                    ],
+                  )
+                : SizedBox(height: 24),
+          ],
+        ),
       ),
     );
   }
